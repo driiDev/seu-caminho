@@ -1,0 +1,43 @@
+<div class="min-h-screen flex flex-col">
+  <header class="border-b-2 border-(--border-color) bg-(--bg-card) sticky top-0 z-10">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a routerLink="/" class="flex items-center gap-2 font-display font-bold text-lg tracking-tight">
+        <span class="px-2 py-0.5 text-xs uppercase border-2 border-(--border-color) bg-(--accent-violet) text-white">
+          Zine
+        </span>
+        <span>Escolha Seu Caminho</span>
+      </a>
+
+      <nav class="flex items-center gap-2 sm:gap-3">
+        <a
+          routerLink="/oportunidades"
+          routerLinkActive="bg-(--accent-coral) text-zinc-900"
+          class="box-btn px-3 py-1.5 text-xs sm:text-sm font-semibold bg-(--bg-surface)"
+        >
+          Cursos & Vagas
+        </a>
+
+        <button
+          type="button"
+          (click)="themeService.toggleTheme()"
+          class="box-btn px-3 py-1.5 text-xs sm:text-sm font-semibold bg-(--bg-card) cursor-pointer"
+          aria-label="Alternar tema claro ou escuro"
+        >
+          @if (themeService.theme() === 'light') {
+            <span>🌙 Escuro</span>
+          } @else {
+            <span>☀️ Claro</span>
+          }
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8">
+    <router-outlet />
+  </main>
+
+  <footer class="border-t-2 border-(--border-color) bg-(--bg-surface) py-5 px-4 text-center text-xs text-(--text-secondary)">
+    Projeto de Extensão Universitária • Orientação Vocacional e Empregabilidade • Sapucaia do Sul / RS
+  </footer>
+</div>

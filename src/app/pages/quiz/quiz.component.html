@@ -1,0 +1,60 @@
+<section class="max-w-2xl mx-auto space-y-6">
+  <div class="space-y-2">
+    <div class="flex items-center justify-between text-xs sm:text-sm font-bold">
+      <span>
+        Pergunta {{ quizService.indiceAtual() + 1 }} de {{ quizService.totalPerguntas() }}
+      </span>
+      <span>{{ quizService.progressoPercentual() }}% concluído</span>
+    </div>
+
+    <div class="w-full h-4 border-2 border-(--border-color) bg-(--bg-surface) overflow-hidden">
+      <div
+        class="h-full bg-(--accent-violet) transition-all duration-300"
+        [style.width.%]="quizService.progressoPercentual()"
+      ></div>
+    </div>
+  </div>
+
+  <div class="box-card p-6 sm:p-8 space-y-6">
+    <div class="space-y-2">
+      <h1 class="text-xl sm:text-2xl font-bold leading-snug">
+        {{ quizService.perguntaAtual().titulo }}
+      </h1>
+
+      @if (quizService.perguntaAtual().subtitulo) {
+        <p class="text-sm text-(--text-secondary)">
+          {{ quizService.perguntaAtual().subtitulo }}
+        </p>
+      }
+    </div>
+
+    <div class="space-y-3">
+      @for (opcao of quizService.perguntaAtual().opcoes; track $index) {
+        <button
+          type="button"
+          (click)="selecionarOpcao(opcao.perfil)"
+          [class.bg-(--accent-coral)]="quizService.respostas()[quizService.indiceAtual()] === opcao.perfil"
+          [class.text-zinc-900]="quizService.respostas()[quizService.indiceAtual()] === opcao.perfil"
+          class="box-btn w-full text-left p-4 font-medium text-sm sm:text-base bg-(--bg-surface) hover:bg-(--accent-violet) hover:text-white cursor-pointer flex items-start gap-3"
+        >
+          <span class="px-2 py-0.5 text-xs font-bold border-2 border-(--border-color) bg-(--bg-card) text-(--text-primary) shrink-0">
+            {{ ['A', 'B', 'C', 'D'][$index] }}
+          </span>
+          <span>{{ opcao.texto }}</span>
+        </button>
+      }
+    </div>
+
+    @if (quizService.indiceAtual() > 0) {
+      <div class="pt-2 border-t-2 border-(--border-color)">
+        <button
+          type="button"
+          (click)="quizService.voltarPergunta()"
+          class="box-btn px-4 py-2 text-xs sm:text-sm font-bold bg-(--bg-card) cursor-pointer"
+        >
+          ← Pergunta anterior
+        </button>
+      </div>
+    }
+  </div>
+</section>
