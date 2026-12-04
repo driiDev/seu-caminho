@@ -1,3 +1,56 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap');
+
+:root {
+  --bg-page: #F4EFE6;
+  --bg-card: #FFFFFF;
+  --bg-surface: #EDE7DC;
+  --text-primary: #18181B;
+  --text-secondary: #52525B;
+  --border-color: #18181B;
+  --shadow-color: #18181B;
+  --accent-violet: #7C3AED;
+  --accent-coral: #FDA4AF;
+  --accent-mint: #6EE7B7;
+}
+
+[data-theme='dark'] {
+  --bg-page: #13111C;
+  --bg-card: #1E1B2E;
+  --bg-surface: #28243D;
+  --text-primary: #F4F4F5;
+  --text-secondary: #A1A1AA;
+  --border-color: #DDD6FE;
+  --shadow-color: #09090B;
+  --accent-violet: #8B5CF6;
+  --accent-coral: #FDA4AF;
+  --accent-mint: #34D399;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.box-card {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-ink);
+  box-shadow: 4px 4px 0px var(--shadow-ink);
+}
+
+.box-btn {
+  border: 2px solid var(--border-ink);
+  box-shadow: 3px 3px 0px var(--shadow-ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.box-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--shadow-ink);
+}

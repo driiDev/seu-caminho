@@ -2,13 +2,24 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "npm"
+    "packageManager": "npm",
+    "analytics": false
   },
   "newProjectRoot": "projects",
   "projects": {
     "seu-caminho": {
       "projectType": "application",
-      "schematics": {},
+      "schematics": {
+        "@schematics/angular:interface": {
+        "type": "model"
+      },
+      "@schematics/angular:service": {
+      "type": "service"
+      },
+      "@schematics/angular:component": {
+      "type": "component"
+      }
+      },
       "root": "",
       "sourceRoot": "src",
       "prefix": "app",
