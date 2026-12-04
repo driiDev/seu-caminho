@@ -20,7 +20,7 @@ export const PERGUNTAS_QUIZ: Pergunta[] = [
     id: 2,
     titulo: 'Quando você tem um tempo livre no celular ou PC, o que mais prende sua atenção?',
     opcoes: [
-      { texto: 'Entender como jogos, apps ou sistemas funcionam por trás das telas', perfil: 'tech' },
+      { texto: 'Entender como jogos, aplicativos ou sistemas funcionam por trás das telas', perfil: 'tech' },
       { texto: 'Criar conteúdos, desenhar, editar fotos/vídeos ou descobrir tendências', perfil: 'criativo' },
       { texto: 'Ver vídeos sobre curiosidades humanas, saúde, esportes ou animais', perfil: 'cuidado' },
       { texto: 'Aprender como ganhar dinheiro, organizar coisas ou resolver desafios práticos', perfil: 'pratico' }
@@ -128,7 +128,7 @@ export const PERFIS_CARREIRA: Record<PerfilId, PerfilCarreira> = {
     carreiras: [
       {
         nome: 'Design Digital e UX/UI',
-        descricao: 'Desenho de interfaces bonitas e fáceis de usar para apps e sites.',
+        descricao: 'Desenho de interfaces bonitas e fáceis de usar para aplicativos e sites.',
         emAlta: true
       },
       {
