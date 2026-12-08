@@ -11,4 +11,13 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 export class App {
   protected readonly title = signal('seucaminho');
   readonly themeService = inject(ThemeService);
+  readonly mobileMenuOpen = signal(false);
+
+  toggleMenu(): void {
+    this.mobileMenuOpen.update((open) => !open);
+  }
+
+  closeMenu(): void {
+    this.mobileMenuOpen.set(false);
+  }
 }

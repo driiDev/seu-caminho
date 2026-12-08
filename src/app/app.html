@@ -1,39 +1,131 @@
 <div class="min-h-screen flex flex-col">
-  <header class="border-b-2 border-(--border-color) bg-(--bg-card) sticky top-0 z-10">
-    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <a routerLink="/" class="flex items-center gap-2 font-display font-bold text-lg tracking-tight">
-        <span class="px-2 py-0.5 text-xs uppercase border-2 border-(--border-color) bg-(--accent-violet) text-white">
-          Zine
+  <header class="border-b-2 border-(--border-color) bg-(--bg-card) sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between gap-4">
+      <a routerLink="/" (click)="closeMenu()" class="flex items-center gap-3 group">
+        <span class="w-9 h-9 rounded-lg border-2 border-(--border-color) bg-(--accent-mint) text-zinc-900 flex items-center justify-center shrink-0 shadow-[2px_2px_0px_var(--shadow-color)] transition-transform group-hover:-rotate-6">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor" stroke="none" />
+          </svg>
         </span>
-        <span>Escolha Seu Caminho</span>
+
+        <span class="font-display font-bold text-xl sm:text-2xl tracking-tight leading-none text-(--text-primary)">
+          Escolha Seu
+          <span class="text-(--accent-violet) underline decoration-(--accent-coral) decoration-3 underline-offset-4">
+            Caminho
+          </span>
+        </span>
       </a>
 
-      <nav class="flex items-center gap-2 sm:gap-3">
-        <a
-          routerLink="/oportunidades"
-          routerLinkActive="bg-(--accent-coral) text-zinc-900"
-          class="box-btn px-3 py-1.5 text-xs sm:text-sm font-semibold bg-(--bg-surface)"
-        >
-          Cursos & Vagas
-        </a>
+      <div class="flex items-center gap-3">
+        <nav class="hidden md:flex items-center gap-2">
+          <a
+            routerLink="/"
+            routerLinkActive="nav-active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="box-btn px-3 py-1.5 text-xs font-bold bg-(--bg-surface)"
+          >
+            Início
+          </a>
+          <a
+            routerLink="/onde-estudar"
+            routerLinkActive="nav-active"
+            class="box-btn px-3 py-1.5 text-xs font-bold bg-(--bg-surface)"
+          >
+            Onde Estudar
+          </a>
+          <a
+            routerLink="/primeiro-emprego"
+            routerLinkActive="nav-active"
+            class="box-btn px-3 py-1.5 text-xs font-bold bg-(--bg-surface)"
+          >
+            Primeiro Emprego
+          </a>
+          <a
+            routerLink="/quiz"
+            routerLinkActive="nav-active"
+            class="box-btn px-3 py-1.5 text-xs font-bold bg-(--accent-violet) text-white"
+          >
+            Fazer Quiz
+          </a>
+        </nav>
 
         <button
           type="button"
+          role="switch"
+          [attr.aria-checked]="themeService.theme() === 'dark'"
           (click)="themeService.toggleTheme()"
-          class="box-btn px-3 py-1.5 text-xs sm:text-sm font-semibold bg-(--bg-card) cursor-pointer"
+          class="theme-toggle shrink-0"
           aria-label="Alternar tema claro ou escuro"
         >
-          @if (themeService.theme() === 'light') {
-            <span>🌙 Escuro</span>
+          <span class="theme-thumb">
+            @if (themeService.theme() === 'light') {
+              <span>☀️</span>
+            } @else {
+              <span>🌙</span>
+            }
+          </span>
+        </button>
+
+        <button
+          type="button"
+          (click)="toggleMenu()"
+          class="box-btn md:hidden p-2 bg-(--bg-surface) cursor-pointer"
+          aria-label="Abrir menu de navegação"
+        >
+          @if (mobileMenuOpen()) {
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="square" d="M6 18L18 6M6 6l12 12" />
+            </svg>
           } @else {
-            <span>☀️ Claro</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="square" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
           }
         </button>
-      </nav>
+      </div>
     </div>
+
+    @if (mobileMenuOpen()) {
+      <nav class="md:hidden border-t-2 border-(--border-color) bg-(--bg-card) px-4 py-4 flex flex-col gap-2.5">
+        <a
+          routerLink="/"
+          (click)="closeMenu()"
+          routerLinkActive="nav-active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="box-btn px-4 py-2.5 text-sm font-bold bg-(--bg-surface)"
+        >
+          Início
+        </a>
+        <a
+          routerLink="/onde-estudar"
+          (click)="closeMenu()"
+          routerLinkActive="nav-active"
+          class="box-btn px-4 py-2.5 text-sm font-bold bg-(--bg-surface)"
+        >
+          Onde Estudar
+        </a>
+        <a
+          routerLink="/primeiro-emprego"
+          (click)="closeMenu()"
+          routerLinkActive="nav-active"
+          class="box-btn px-4 py-2.5 text-sm font-bold bg-(--bg-surface)"
+        >
+          Primeiro Emprego
+        </a>
+        <a
+          routerLink="/quiz"
+          (click)="closeMenu()"
+          routerLinkActive="nav-active"
+          class="box-btn px-4 py-2.5 text-sm font-bold bg-(--accent-violet) text-white"
+        >
+          Fazer Teste Vocacional
+        </a>
+      </nav>
+    }
   </header>
 
-  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8">
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-8">
     <router-outlet />
   </main>
 
