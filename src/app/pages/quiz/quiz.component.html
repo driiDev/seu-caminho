@@ -7,7 +7,14 @@
       <span>{{ quizService.progressoPercentual() }}% concluído</span>
     </div>
 
-    <div class="w-full h-4 border-2 border-(--border-color) bg-(--bg-surface) overflow-hidden">
+    <div
+      role="progressbar"
+      aria-label="Progresso do teste vocacional"
+      [attr.aria-valuenow]="quizService.progressoPercentual()"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      class="w-full h-4 border-2 border-(--border-color) bg-(--bg-surface) overflow-hidden"
+    >
       <div
         class="h-full bg-(--accent-violet) transition-all duration-300"
         [style.width.%]="quizService.progressoPercentual()"
@@ -16,29 +23,24 @@
   </div>
 
   <div class="box-card p-6 sm:p-8 space-y-6">
-    <div class="space-y-2">
-      <h1 class="text-xl sm:text-2xl font-bold leading-snug">
-        {{ quizService.perguntaAtual().titulo }}
-      </h1>
+    <h1 class="text-xl sm:text-2xl font-bold leading-snug" aria-live="polite">
+      {{ quizService.perguntaAtual().titulo }}
+    </h1>
 
-      @if (quizService.perguntaAtual().subtitulo) {
-        <p class="text-sm text-(--text-secondary)">
-          {{ quizService.perguntaAtual().subtitulo }}
-        </p>
-      }
-    </div>
-
-    <div class="space-y-3">
+    <div class="grid grid-cols-1 gap-2.5" role="group" aria-label="Opções de resposta">
       @for (opcao of quizService.perguntaAtual().opcoes; track $index) {
         <button
           type="button"
           (click)="selecionarOpcao(opcao.perfil)"
-          [class.bg-(--accent-coral)]="quizService.respostas()[quizService.indiceAtual()] === opcao.perfil"
-          [class.text-zinc-900]="quizService.respostas()[quizService.indiceAtual()] === opcao.perfil"
-          class="box-btn w-full text-left p-4 font-medium text-sm sm:text-base bg-(--bg-surface) hover:bg-(--accent-violet) hover:text-white cursor-pointer flex items-start gap-3"
+          [class.option-selected]="quizService.respostas()[quizService.indiceAtual()] === opcao.perfil"
+          [attr.aria-pressed]="quizService.respostas()[quizService.indiceAtual()] === opcao.perfil"
+          class="box-btn w-full text-left px-4 py-3 font-medium text-sm sm:text-base bg-(--bg-surface) hover:bg-(--accent-violet) hover:text-white cursor-pointer flex items-center gap-3"
         >
-          <span class="px-2 py-0.5 text-xs font-bold border-2 border-(--border-color) bg-(--bg-card) text-(--text-primary) shrink-0">
-            {{ ['A', 'B', 'C', 'D'][$index] }}
+          <span
+            aria-hidden="true"
+            class="w-7 h-7 flex items-center justify-center text-xs font-bold border-2 border-(--border-color) bg-(--bg-card) text-(--text-primary) shrink-0"
+          >
+            {{ letras[$index] }}
           </span>
           <span>{{ opcao.texto }}</span>
         </button>
@@ -46,7 +48,7 @@
     </div>
 
     @if (quizService.indiceAtual() > 0) {
-      <div class="pt-2 border-t-2 border-(--border-color)">
+      <div class="pt-3 border-t-2 border-(--border-color)">
         <button
           type="button"
           (click)="quizService.voltarPergunta()"

@@ -1,18 +1,18 @@
-<section class="max-w-3xl mx-auto py-4 sm:py-8">
+<section class="max-w-4xl mx-auto py-4 sm:py-8 space-y-6">
   <div class="box-card p-6 sm:p-10 space-y-6">
-    <div class="inline-block px-3 py-1 text-xs font-bold uppercase tracking-wider border-2 border-(--border-color) bg-(--accent-coral) text-zinc-900">
-      Sapucaia do Sul • 12 a 15 anos
-    </div>
+    <span class="inline-block px-3 py-1 text-xs font-bold uppercase border-2 border-(--border-color) bg-(--accent-mint) text-zinc-900 rounded">
+      Ensino Fundamental Público • Sapucaia do Sul / RS
+    </span>
 
     <h1 class="text-3xl sm:text-5xl font-bold leading-tight">
       Descubra quais carreiras combinam com o seu jeito.
     </h1>
 
     <p class="text-base sm:text-lg text-(--text-secondary) leading-relaxed">
-      Responda 8 perguntas rápidas sobre o que você gosta de fazer no dia a dia, descubra seu perfil profissional e encontre cursos gratuitos e dicas para o seu primeiro emprego.
+      Feito para estudantes dos anos finais do Ensino Fundamental da rede pública de Sapucaia do Sul. Responda 12 perguntas rápidas para descobrir áreas que combinam com você, explorar carreiras em alta, conhecer cursos gratuitos na região e preparar seu primeiro emprego.
     </p>
 
-    <div class="flex flex-wrap gap-4 pt-2">
+    <div class="flex flex-wrap gap-3 pt-1">
       <a
         routerLink="/quiz"
         (click)="quizService.reiniciar()"
@@ -21,12 +21,77 @@
         Começar Teste Vocacional →
       </a>
 
+      @if (quizService.quizFinalizado()) {
+        <a
+          routerLink="/resultado"
+          class="box-btn px-6 py-3.5 font-display font-bold text-base bg-(--accent-mint) text-zinc-900"
+        >
+          Ver Meu Último Resultado
+        </a>
+      }
+
       <a
-        routerLink="/onde-estudar"
+        routerLink="/carreiras"
         class="box-btn px-6 py-3.5 font-display font-bold text-base bg-(--bg-surface)"
       >
-        Explorar Onde Estudar
+        Ver Carreiras em Alta
       </a>
     </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <article class="box-card p-5 flex flex-col justify-between gap-4">
+      <div class="space-y-2">
+        <span class="inline-block px-2.5 py-0.5 text-[11px] font-bold uppercase border-2 border-(--border-color) bg-(--accent-sky) text-zinc-900 rounded">
+          Profissões
+        </span>
+        <h2 class="text-lg font-bold">Carreiras em Alta</h2>
+        <p class="text-xs sm:text-sm text-(--text-secondary) leading-relaxed">
+          Veja profissões em crescimento, o dia a dia de cada área e como começar ainda na escola.
+        </p>
+      </div>
+      <a
+        routerLink="/carreiras"
+        class="box-btn inline-block text-center px-4 py-2 text-xs font-bold bg-(--bg-surface) hover:bg-(--accent-violet) hover:text-white"
+      >
+        Explorar Carreiras →
+      </a>
+    </article>
+
+    <article class="box-card p-5 flex flex-col justify-between gap-4">
+      <div class="space-y-2">
+        <span class="inline-block px-2.5 py-0.5 text-[11px] font-bold uppercase border-2 border-(--border-color) bg-(--accent-mint) text-zinc-900 rounded">
+          Região e Online
+        </span>
+        <h2 class="text-lg font-bold">Cursos Gratuitos</h2>
+        <p class="text-xs sm:text-sm text-(--text-secondary) leading-relaxed">
+          IFSul Sapucaia, escolas técnicas públicas acessíveis de trem, bolsas e cursos online com certificado.
+        </p>
+      </div>
+      <a
+        routerLink="/onde-estudar"
+        class="box-btn inline-block text-center px-4 py-2 text-xs font-bold bg-(--bg-surface) hover:bg-(--accent-violet) hover:text-white"
+      >
+        Ver Onde Estudar →
+      </a>
+    </article>
+
+    <article class="box-card p-5 flex flex-col justify-between gap-4">
+      <div class="space-y-2">
+        <span class="inline-block px-2.5 py-0.5 text-[11px] font-bold uppercase border-2 border-(--border-color) bg-(--accent-coral) text-zinc-900 rounded">
+          14+ anos
+        </span>
+        <h2 class="text-lg font-bold">Primeiro Emprego</h2>
+        <p class="text-xs sm:text-sm text-(--text-secondary) leading-relaxed">
+          Passo a passo de documentos (CIN e CTPS Digital), currículo sem experiência, Jovem Aprendiz e Estágio.
+        </p>
+      </div>
+      <a
+        routerLink="/primeiro-emprego"
+        class="box-btn inline-block text-center px-4 py-2 text-xs font-bold bg-(--bg-surface) hover:bg-(--accent-violet) hover:text-white"
+      >
+        Abrir Guia Prático →
+      </a>
+    </article>
   </div>
 </section>

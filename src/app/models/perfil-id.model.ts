@@ -1,1 +1,7 @@
-export type PerfilId = 'tech' | 'criativo' | 'cuidado' | 'pratico';
+export type PerfilId =
+  | 'tech'
+  | 'design'
+  | 'comunicacao'
+  | 'industria'
+  | 'saude'
+  | 'educacao';

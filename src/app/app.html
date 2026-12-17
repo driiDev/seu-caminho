@@ -1,8 +1,15 @@
 <div class="min-h-screen flex flex-col">
+  <a href="#conteudo-principal" class="skip-link">
+    Pular para o conteúdo principal
+  </a>
+
   <header class="border-b-2 border-(--border-color) bg-(--bg-card) sticky top-0 z-20">
     <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between gap-4">
       <a routerLink="/" (click)="closeMenu()" class="flex items-center gap-3 group">
-        <span class="w-9 h-9 rounded-lg border-2 border-(--border-color) bg-(--accent-mint) text-zinc-900 flex items-center justify-center shrink-0 shadow-[2px_2px_0px_var(--shadow-color)] transition-transform group-hover:-rotate-6">
+        <span
+          aria-hidden="true"
+          class="w-9 h-9 rounded-lg border-2 border-(--border-color) bg-(--accent-mint) text-zinc-900 flex items-center justify-center shrink-0 shadow-[2px_2px_0px_var(--shadow-color)] transition-transform group-hover:-rotate-6"
+        >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="9" />
             <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor" stroke="none" />
@@ -11,14 +18,14 @@
 
         <span class="font-display font-bold text-xl sm:text-2xl tracking-tight leading-none text-(--text-primary)">
           Escolha Seu
-          <span class="text-(--accent-violet) underline decoration-(--accent-coral) decoration-3 underline-offset-4">
+          <span class="text-(--text-accent) underline decoration-(--accent-coral) decoration-3 underline-offset-4">
             Caminho
           </span>
         </span>
       </a>
 
       <div class="flex items-center gap-3">
-        <nav class="hidden md:flex items-center gap-2">
+        <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-2">
           <a
             routerLink="/"
             routerLinkActive="nav-active"
@@ -26,6 +33,13 @@
             class="box-btn px-3 py-1.5 text-xs font-bold bg-(--bg-surface)"
           >
             Início
+          </a>
+          <a
+            routerLink="/carreiras"
+            routerLinkActive="nav-active"
+            class="box-btn px-3 py-1.5 text-xs font-bold bg-(--bg-surface)"
+          >
+            Carreiras em Alta
           </a>
           <a
             routerLink="/onde-estudar"
@@ -58,11 +72,16 @@
           class="theme-toggle shrink-0"
           aria-label="Alternar tema claro ou escuro"
         >
-          <span class="theme-thumb">
+          <span class="theme-thumb" aria-hidden="true">
             @if (themeService.theme() === 'light') {
-              <span>☀️</span>
+              <svg class="w-3 h-3 text-zinc-900" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+              </svg>
             } @else {
-              <span>🌙</span>
+              <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
             }
           </span>
         </button>
@@ -70,15 +89,17 @@
         <button
           type="button"
           (click)="toggleMenu()"
+          [attr.aria-expanded]="mobileMenuOpen()"
+          aria-controls="menu-mobile"
+          [attr.aria-label]="mobileMenuOpen() ? 'Fechar menu de navegação' : 'Abrir menu de navegação'"
           class="box-btn md:hidden p-2 bg-(--bg-surface) cursor-pointer"
-          aria-label="Abrir menu de navegação"
         >
           @if (mobileMenuOpen()) {
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="square" d="M6 18L18 6M6 6l12 12" />
             </svg>
           } @else {
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="square" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           }
@@ -87,7 +108,11 @@
     </div>
 
     @if (mobileMenuOpen()) {
-      <nav class="md:hidden border-t-2 border-(--border-color) bg-(--bg-card) px-4 py-4 flex flex-col gap-2.5">
+      <nav
+        id="menu-mobile"
+        aria-label="Navegação mobile"
+        class="md:hidden border-t-2 border-(--border-color) bg-(--bg-card) px-4 py-4 flex flex-col gap-2.5"
+      >
         <a
           routerLink="/"
           (click)="closeMenu()"
@@ -96,6 +121,14 @@
           class="box-btn px-4 py-2.5 text-sm font-bold bg-(--bg-surface)"
         >
           Início
+        </a>
+        <a
+          routerLink="/carreiras"
+          (click)="closeMenu()"
+          routerLinkActive="nav-active"
+          class="box-btn px-4 py-2.5 text-sm font-bold bg-(--bg-surface)"
+        >
+          Carreiras em Alta
         </a>
         <a
           routerLink="/onde-estudar"
@@ -125,11 +158,11 @@
     }
   </header>
 
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-8">
+  <main id="conteudo-principal" tabindex="-1" class="flex-1 max-w-5xl w-full mx-auto px-4 py-8">
     <router-outlet />
   </main>
 
   <footer class="border-t-2 border-(--border-color) bg-(--bg-surface) py-5 px-4 text-center text-xs text-(--text-secondary)">
-    Projeto de Extensão Universitária • Orientação Vocacional e Empregabilidade • Sapucaia do Sul / RS
+    Projeto de Extensão Universitária • Orientação Vocacional para Estudantes do Ensino Fundamental • Sapucaia do Sul / RS
   </footer>
 </div>
