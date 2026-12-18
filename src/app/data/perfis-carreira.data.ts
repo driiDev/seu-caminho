@@ -4,8 +4,8 @@ import { PerfilCarreira } from '../models/perfil-carreira.model';
 export const PERFIS_CARREIRA: Record<PerfilId, PerfilCarreira> = {
   tech: {
     id: 'tech',
-    titulo: 'Tecnologia & Dados',
-    badge: 'Tech & Lógica',
+    titulo: 'Tecnologia e Dados',
+    badge: 'Tech e Lógica',
     corDestaque: 'var(--accent-violet)',
     textoBadge: '#FFFFFF',
     descricao:
@@ -13,7 +13,7 @@ export const PERFIS_CARREIRA: Record<PerfilId, PerfilCarreira> = {
     pontosFortes: ['Raciocínio lógico', 'Resolução de problemas', 'Curiosidade digital'],
     carreiras: [
       {
-        nome: 'Desenvolvimento Web & Apps',
+        nome: 'Desenvolvimento Web e Apps',
         descricao: 'Criação de sites, jogos e aplicativos para celular.',
         emAlta: true,
         diaADia:
@@ -24,7 +24,7 @@ export const PERFIS_CARREIRA: Record<PerfilId, PerfilCarreira> = {
           'Pesquise sobre lógica de programação e crie páginas simples em HTML/CSS usando tutoriais gratuitos.'
       },
       {
-        nome: 'Ciência & Análise de Dados',
+        nome: 'Ciência e Análise de Dados',
         descricao: 'Uso de números, dados e IA para apoiar decisões.',
         emAlta: true,
         diaADia:
@@ -88,8 +88,8 @@ export const PERFIS_CARREIRA: Record<PerfilId, PerfilCarreira> = {
 
 design: {
     id: 'design',
-    titulo: 'Design & Audiovisual',
-    badge: 'Criativo & Visual',
+    titulo: 'Design e Audiovisual',
+    badge: 'Criativo e Visual',
     corDestaque: 'var(--accent-coral)',
     textoBadge: '#18181B',
     descricao:
@@ -183,8 +183,8 @@ design: {
 
   comunicacao: {
     id: 'comunicacao',
-    titulo: 'Comunicação & Negócios',
-    badge: 'Estratégia & Voz',
+    titulo: 'Comunicação e Negócios',
+    badge: 'Estratégia e Voz',
     corDestaque: 'var(--accent-sky)',
     textoBadge: '#18181B',
     descricao:
@@ -192,7 +192,7 @@ design: {
     pontosFortes: ['Organização', 'Boa argumentação', 'Visão de liderança'],
     carreiras: [
       {
-        nome: 'Administração & Gestão de Projetos',
+        nome: 'Administração e Gestão de Projetos',
         descricao: 'Coordenação de equipes, metas e empresas.',
         emAlta: true,
         diaADia:
@@ -203,7 +203,7 @@ design: {
           'Lidere a divisão de tarefas nos trabalhos em grupo ou participe do grêmio estudantil da escola.'
       },
       {
-        nome: 'Marketing Digital & Conteúdo',
+        nome: 'Marketing Digital e Conteúdo',
         descricao: 'Estratégia de marcas e comunicação online.',
         emAlta: true,
         diaADia:
@@ -214,7 +214,7 @@ design: {
           'Crie apresentações envolventes na escola e estude como funcionam campanhas nas redes sociais.'
       },
       {
-        nome: 'Direito & Mediação',
+        nome: 'Direito e Mediação',
         descricao: 'Defesa de direitos, leis e acordos.',
         emAlta: false,
         diaADia:
@@ -268,7 +268,7 @@ design: {
 
   industria: {
     id: 'industria',
-    titulo: 'Indústria, Mecânica & Logística',
+    titulo: 'Indústria, Mecânica e Logística',
     badge: 'Mão na Massa',
     corDestaque: 'var(--accent-amber)',
     textoBadge: '#18181B',
@@ -277,7 +277,7 @@ design: {
     pontosFortes: ['Visão prática', 'Interesse por máquinas', 'Precisão técnica'],
     carreiras: [
       {
-        nome: 'Automação & Robótica Industrial',
+        nome: 'Automação e Robótica Industrial',
         descricao: 'Programação de robôs e máquinas inteligentes.',
         emAlta: true,
         diaADia:
@@ -288,7 +288,7 @@ design: {
           'Participe de clubes de robótica ou projetos práticos de física em feiras de ciências da escola.'
       },
       {
-        nome: 'Mecânica & Eletrotécnica',
+        nome: 'Mecânica e Eletrotécnica',
         descricao: 'Projetos e manutenção de equipamentos.',
         emAlta: true,
         diaADia:
@@ -361,8 +361,8 @@ design: {
 
 saude: {
     id: 'saude',
-    titulo: 'Saúde & Bem-Estar',
-    badge: 'Cuidado & Vida',
+    titulo: 'Saúde e Bem-Estar',
+    badge: 'Cuidado e Vida',
     corDestaque: 'var(--accent-mint)',
     textoBadge: '#18181B',
     descricao:
@@ -370,7 +370,7 @@ saude: {
     pontosFortes: ['Empatia', 'Calma sob pressão', 'Cuidado com vidas'],
     carreiras: [
       {
-        nome: 'Enfermagem & Atendimento em Saúde',
+        nome: 'Enfermagem e Atendimento em Saúde',
         descricao: 'Cuidado direto com pacientes em hospitais e clínicas.',
         emAlta: true,
         diaADia:
@@ -392,7 +392,7 @@ saude: {
           'Pratique ouvir os colegas com atenção e leia conteúdos confiáveis sobre inteligência emocional.'
       },
       {
-        nome: 'Educação Física & Nutrição',
+        nome: 'Educação Física e Nutrição',
         descricao: 'Esportes, movimento e alimentação saudável.',
         emAlta: false,
         diaADia:
@@ -438,8 +438,8 @@ saude: {
 
   educacao: {
     id: 'educacao',
-    titulo: 'Educação, Meio Ambiente & Social',
-    badge: 'Impacto & Futuro',
+    titulo: 'Educação, Meio Ambiente e Social',
+    badge: 'Impacto e Futuro',
     corDestaque: 'var(--accent-lavender)',
     textoBadge: '#18181B',
     descricao:
@@ -447,7 +447,7 @@ saude: {
     pontosFortes: ['Consciência social', 'Didática para ensinar', 'Curiosidade científica'],
     carreiras: [
       {
-        nome: 'Engenharia Ambiental & Sustentabilidade',
+        nome: 'Engenharia Ambiental e Sustentabilidade',
         descricao: 'Preservação da natureza e energias limpas.',
         emAlta: true,
         diaADia:
@@ -458,7 +458,7 @@ saude: {
           'Participe de projetos de reciclagem, horta escolar ou preservação do meio ambiente na cidade.'
       },
       {
-        nome: 'Educação & Docência',
+        nome: 'Educação e Docência',
         descricao: 'Ensino em escolas, projetos e treinamentos.',
         emAlta: false,
         diaADia:
@@ -469,7 +469,7 @@ saude: {
           'Ajude colegas que têm dificuldade em alguma matéria onde você manda bem.'
       },
       {
-        nome: 'Serviço Social & Projetos Comunitários',
+        nome: 'Serviço Social e Projetos Comunitários',
         descricao: 'Apoio a famílias e garantia de direitos sociais.',
         emAlta: false,
         diaADia:
