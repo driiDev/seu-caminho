@@ -912,7 +912,7 @@ export const PRIMEIROS_PASSOS: PrimeiroPasso[] = [
     resumo:
       'O antigo RG foi substituído pela Carteira de Identidade, que usa o CPF como número único em todo o Brasil.',
     detalhe:
-      'A 1ª via da CIN é 100% gratuita. No Rio Grande do Sul, você agenda o atendimento pelo portal rs.gov.br (IGP-RS / Tudo Fácil) levando a Certidão de Nascimento original e o número do CPF. Menores de 16 anos precisam ir com o responsável.',
+      'A 1ª via da CIN (Carteira de Identidade Nacional) é 100% gratuita. No Rio Grande do Sul, você agenda o atendimento pelo portal rs.gov.br (IGP-RS / Tudo Fácil) levando a Certidão de Nascimento original e o número do CPF. Menores de 16 anos precisam ir com o responsável.',
     link: 'https://www.rs.gov.br/carta-de-servicos/servicos?servico=2558',
     textoLink: 'Como agendar a CIN no RS ↗'
   },
