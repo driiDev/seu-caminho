@@ -15,7 +15,7 @@ export const PERGUNTAS_QUIZ: PerguntaQuiz[] = [
   },
   {
     id: 2,
-    titulo: 'Que tipo de vídeo você mais para pra assistir no YouTube ou TikTok?',
+    titulo: 'Que tipo de vídeo você mais gosta de assistir no YouTube ou TikTok?',
     opcoes: [
       { texto: 'Edição de vídeo, desenhos ou fotografia', perfil: 'design' },
       { texto: 'Pessoas consertando, construindo ou testando máquinas', perfil: 'industria' },
