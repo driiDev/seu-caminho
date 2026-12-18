@@ -1,5 +1,5 @@
 import { TipoCusto } from './../../models/vocational.model';
-import { OPCOES_ESTUDO } from './../../data/vocational.data';
+import { OPCOES_ESTUDO } from '../../data/opcoes-estudo.data';
 import { Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 

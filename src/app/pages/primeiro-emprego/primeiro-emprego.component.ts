@@ -1,4 +1,4 @@
-import { PRIMEIROS_PASSOS } from './../../data/vocational.data';
+import { PRIMEIROS_PASSOS } from '../../data/primeiros-passos.data';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 

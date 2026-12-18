@@ -1,6 +1,6 @@
 import { Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { PERFIS_CARREIRA } from '../../data/vocational.data';
+import { PERFIS_CARREIRA } from '../../data/perfis-carreira.data';
 import { CarreiraDetalhada, PerfilCarreira } from '../../models/perfil-carreira.model';
 import { PerfilId } from '../../models/perfil-id.model';
 

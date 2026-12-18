@@ -1,4 +1,5 @@
-import { PERGUNTAS_QUIZ, PERFIS_CARREIRA } from './../data/vocational.data';
+import { PERFIS_CARREIRA } from '../data/perfis-carreira.data';
+import { PERGUNTAS_QUIZ } from '../data/perguntas-quiz.data';
 import { Injectable, signal, computed, effect } from '@angular/core';
 import { PerfilId } from '../models/perfil-id.model';
 import { PerfilCarreira } from '../models/perfil-carreira.model';
